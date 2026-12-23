@@ -21,6 +21,7 @@ public enum ErrorCode {
     // 4xx 비지니스 오류
     FURNITURE_NOT_FOUND(HttpStatus.NOT_FOUND, "해당 가구 정보를 찾을 수 없습니다."),
     BUSINESS_RULE_VIOLATION(HttpStatus.UNPROCESSABLE_CONTENT, "처리할 수 없는 요청입니다."),
+    DISTANCE_CALCULATION_FAILD(HttpStatus.UNPROCESSABLE_CONTENT, "출발지와 도착지 사이의 거리를 계산할 수 없습니다."),
 
     // 500 내부 파일 처리 오류
     FILE_READ_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "업로드 파일을 읽는 중 오류가 발생했습니다."),

@@ -18,6 +18,10 @@ yolo/.venv
 frontend/node_modules/
 frontend/dist/
 
+# ===== Spring Boot =====
+# 런타임에 업로드된 이미지 (리포에 커밋하지 않음)
+spring-backend/uploads/
+
 # ===== Environment =====
 .env
 

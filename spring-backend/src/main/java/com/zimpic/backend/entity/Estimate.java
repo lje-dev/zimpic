@@ -1,16 +1,13 @@
 package com.zimpic.backend.entity;
 
-import java.time.Instant;
-
-import org.hibernate.annotations.ColumnDefault;
-import org.hibernate.annotations.CreationTimestamp;
-
 import com.zimpic.backend.entity.type.MoveType;
-
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.ColumnDefault;
+
+import java.time.Instant;
 
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -48,9 +45,35 @@ public class Estimate {
   @ColumnDefault("false") @Column(name = "dest_use_ladder")
   private Boolean destUseLadder = false;
 
-  @CreationTimestamp
   @Column(name = "created_at", nullable = false, updatable = false)
   private Instant createdAt;
   @Column(name = "expires_at", nullable = false)
   private Instant expiresAt;
+
+  public Estimate(
+      MoveType moveType,
+      Integer area,
+      String originAddress,
+      Integer originFloor,
+      boolean originHasElevator,
+      boolean originUseLadder,
+      String destAddress,
+      Integer destFloor,
+      Boolean destHasElevator,
+      Boolean destUseLadder,
+      Instant createdAt,
+      Instant expiresAt) {
+    this.moveType = moveType;
+    this.area = area;
+    this.originAddress = originAddress;
+    this.originFloor = originFloor;
+    this.originHasElevator = originHasElevator;
+    this.originUseLadder = originUseLadder;
+    this.destAddress = destAddress;
+    this.destFloor = destFloor;
+    this.destHasElevator = destHasElevator;
+    this.destUseLadder = destUseLadder;
+    this.createdAt = createdAt;
+    this.expiresAt = expiresAt;
+  }
 }
