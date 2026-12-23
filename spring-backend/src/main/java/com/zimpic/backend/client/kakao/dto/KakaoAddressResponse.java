@@ -11,23 +11,18 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class kakaoDirectionsResponse {
-
-    private List<Route> routes;
-    
-    @Getter
-    @NoArgsConstructor
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    public static class Route {
-        private Summary summary;
-    }
+public class KakaoAddressResponse {
+    private List<Document> documents;
 
     @Getter
     @NoArgsConstructor
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public static class Summary {
-        @JsonProperty("distance")
-        private Long distanceMeters;
-    }
+    public static class Document {
 
+        @JsonProperty
+        private String x; // 경도
+
+        @JsonProperty
+        private String y; // 위도
+    }
 }

@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-import com.zimpic.backend.client.kakao.dto.kakaoAddressResponse;
+import com.zimpic.backend.client.kakao.dto.KakaoAddressResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -31,8 +31,8 @@ public class KakaoDistanceClient {
 
     // 출발지&도착지 넣어서 이동거리 구하기
     public BigDecimal calculateDistanceKm(String originAddress, String destAddress) {
-        kakaoAddressResponse.Document origin = geocode(originAddress);
-        kakaoAddressResponse.Document dest = geocode(destAddress);
+        KakaoAddressResponse.Document origin = geocode(originAddress);
+        KakaoAddressResponse.Document dest = geocode(destAddress);
 
         long meters = directionsDistanceMeters(origin, dest);
         
